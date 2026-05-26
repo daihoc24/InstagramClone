@@ -5,41 +5,33 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from 'react';
+import RootLayout from './src/_layout';
+import {PaperProvider, MD3LightTheme, MD3DarkTheme} from 'react-native-paper';
+import {lightScheme} from './src/config/lightScheme';
+import {darkScheme} from './src/config/darkScheme';
+import {useColorScheme} from 'react-native';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const App = () => {
+  const LightScheme = {
+    ...MD3LightTheme,
+    colors: lightScheme,
+  };
+
+  const DarkScheme = {
+    ...MD3DarkTheme,
+    colors: darkScheme,
+  };
+
+  const colorScheme = useColorScheme();
+
+  const theme = colorScheme === 'dark' ? DarkScheme : LightScheme;
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <PaperProvider theme={theme}>
+      <RootLayout />
+    </PaperProvider>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+};
 
 export default App;
